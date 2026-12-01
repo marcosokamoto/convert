@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="CONVERT - Ferramenta simples para conversão de unidades.">
+    <title>CONVERT 1.0 | Conversor de Unidades</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <a href="./" class="logo" aria-label="CONVERT - Página inicial">
+                <span class="logo-icon">↔</span>
+                <span>CONVERT</span>
+                <span class="version">1.0</span>
+            </a>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <span id="theme-icon" aria-hidden="true">☀</span>
+            </button>
+        </header>
+
+        <main class="main">
+            <section class="intro">
+                <span class="eyebrow">CONVERSOR DE UNIDADES</span>
+                <h1>Conversões simples,<br><span>resultados rápidos.</span></h1>
+                <p>Converta diferentes unidades de medida em poucos segundos.</p>
+            </section>
+
+            <section class="converter" aria-labelledby="converter-title">
+                <h2 id="converter-title">Conversor</h2>
+
+                <div class="field-group">
+                    <label for="category">Categoria</label>
+                    <select id="category">
+                        <option value="length">Comprimento</option>
+                        <option value="mass">Massa</option>
+                        <option value="temperature">Temperatura</option>
+                        <option value="volume">Volume</option>
+                        <option value="speed">Velocidade</option>
+                        <option value="time">Tempo</option>
+                    </select>
+                </div>
+
+                <div class="conversion-fields">
+                    <div class="field-group">
+                        <label for="input-value">Valor</label>
+                        <input
+                            type="number"
+                            id="input-value"
+                            value="1"
+                            step="any"
+                            inputmode="decimal"
+                            placeholder="Digite um valor"
+                        >
+                        <label class="visually-hidden" for="from-unit">Unidade de origem</label>
+                        <select id="from-unit"></select>
+                    </div>
+
+                    <button
+                        class="swap-button"
+                        id="swap-button"
+                        type="button"
+                        aria-label="Inverter unidades"
+                        title="Inverter unidades"
+                    >
+                        ⇄
+                    </button>
+
+                    <div class="field-group">
+                        <label for="output-value">Resultado</label>
+                        <output id="output-value" for="input-value from-unit to-unit">1</output>
+                        <label class="visually-hidden" for="to-unit">Unidade de destino</label>
+                        <select id="to-unit"></select>
+                    </div>
+                </div>
+
+                <p class="result-message" id="result-message" aria-live="polite">
+                    Conversão realizada automaticamente.
+                </p>
+            </section>
+
+            <section class="info">
+                <div class="info-icon" aria-hidden="true">ⓘ</div>
+                <div>
+                    <h2>Como funciona?</h2>
+                    <p>Escolha uma categoria, informe o valor e selecione as unidades. O resultado será calculado automaticamente.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>CONVERT 1.0</span>
+            <span>Conversões práticas e rápidas.</span>
+        </footer>
+    </div>
+</body>
+</html>
