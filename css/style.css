@@ -1,37 +1,74 @@
 
+/* ========================================
+   CONVERT 1.0 — ESTILOS PRINCIPAIS
+   Identidade visual DEVLAB
+   ======================================== */
+
 :root {
     color-scheme: dark;
-    --background: #0b0d12;
-    --surface: #11141c;
-    --surface-secondary: #171b25;
-    --border: #252b38;
-    --primary: #8b5cf6;
-    --primary-hover: #7746e8;
-    --text: #f1f3f9;
-    --text-secondary: #969daf;
-    --success: #22c55e;
-    --focus: #38bdf8;
+
+    --background: #0b1014;
+    --surface: #111a20;
+    --surface-secondary: #17232b;
+    --surface-hover: #1d2b34;
+    --border: #2a3942;
+    --border-strong: #40535d;
+
+    --primary: #65d6c4;
+    --primary-hover: #8ae4d6;
+    --primary-soft: rgba(101, 214, 196, 0.12);
+
+    --button-bg: #32b8a5;
+    --button-hover: #65d6c4;
+    --button-text: #071411;
+
+    --text: #f1f5f7;
+    --text-secondary: #c0cbd1;
+    --text-muted: #9aaab3;
+
+    --success: #65d6a0;
+    --focus: #65d6c4;
+
     --radius: 12px;
+    --transition: 180ms ease;
 }
 
 [data-theme="light"] {
     color-scheme: light;
-    --background: #f5f6fa;
+
+    --background: #f5f7f8;
     --surface: #ffffff;
-    --surface-secondary: #f0eff6;
-    --border: #dfe2eb;
-    --primary: #7041c7;
-    --primary-hover: #6033b3;
-    --text: #202333;
-    --text-secondary: #626a7b;
-    --success: #15803d;
-    --focus: #087ca7;
+    --surface-secondary: #f5f7f8;
+    --surface-hover: #e7efef;
+    --border: #d5dfe2;
+    --border-strong: #b9c9ce;
+
+    --primary: #087f70;
+    --primary-hover: #066b5e;
+    --primary-soft: rgba(8, 127, 112, 0.09);
+
+    --button-bg: #087f70;
+    --button-hover: #066b5e;
+    --button-text: #ffffff;
+
+    --text: #182329;
+    --text-secondary: #394950;
+    --text-muted: #52646d;
+
+    --success: #087f70;
+    --focus: #087f70;
 }
 
+/* Base */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -40,7 +77,9 @@ body {
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
-    transition: background 0.2s, color 0.2s;
+    transition:
+        background var(--transition),
+        color var(--transition);
 }
 
 button,
@@ -62,6 +101,7 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
+/* Estrutura */
 .app {
     width: min(100% - 40px, 900px);
     min-height: 100vh;
@@ -70,6 +110,7 @@ a:focus-visible {
     flex-direction: column;
 }
 
+/* Cabeçalho */
 .header {
     min-height: 82px;
     display: flex;
@@ -96,6 +137,7 @@ a:focus-visible {
 
 .version {
     padding: 2px 7px;
+    border: 1px solid var(--border);
     border-radius: 5px;
     background: var(--surface-secondary);
     color: var(--text-secondary);
@@ -104,8 +146,8 @@ a:focus-visible {
 }
 
 .theme-toggle {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
     border: 1px solid var(--border);
@@ -113,13 +155,19 @@ a:focus-visible {
     background: var(--surface);
     color: var(--text);
     font-size: 19px;
-    transition: background 0.2s;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
 }
 
 .theme-toggle:hover {
-    background: var(--surface-secondary);
+    border-color: var(--primary);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
 }
 
+/* Conteúdo */
 .main {
     flex: 1;
     padding: 65px 0 45px;
@@ -153,11 +201,15 @@ a:focus-visible {
     font-size: 15px;
 }
 
+/* Conversor */
 .converter {
     padding: 28px;
     border: 1px solid var(--border);
     border-radius: 16px;
     background: var(--surface);
+    transition:
+        background var(--transition),
+        border-color var(--transition);
 }
 
 .converter h2 {
@@ -165,6 +217,7 @@ a:focus-visible {
     font-size: 19px;
 }
 
+/* Campos */
 .field-group {
     min-width: 0;
     display: flex;
@@ -188,6 +241,9 @@ a:focus-visible {
     border-radius: 8px;
     background: var(--surface-secondary);
     color: var(--text);
+    transition:
+        border-color var(--transition),
+        background var(--transition);
 }
 
 .field-group input {
@@ -198,11 +254,17 @@ a:focus-visible {
     font-size: 14px;
 }
 
+.field-group input:hover,
+.field-group select:hover {
+    border-color: var(--primary);
+}
+
 .field-group input:focus,
 .field-group select:focus {
     border-color: var(--primary);
 }
 
+/* Área de conversão */
 .conversion-fields {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
@@ -225,6 +287,7 @@ a:focus-visible {
     font-weight: 700;
 }
 
+/* Inverter unidades */
 .swap-button {
     width: 42px;
     height: 42px;
@@ -234,14 +297,21 @@ a:focus-visible {
     background: var(--surface-secondary);
     color: var(--primary);
     font-size: 24px;
-    transition: background 0.2s, transform 0.2s;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
 }
 
 .swap-button:hover {
-    background: var(--border);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-hover);
     transform: rotate(180deg);
 }
 
+/* Mensagem de resultado */
 .result-message {
     min-height: 24px;
     margin-top: 20px;
@@ -249,6 +319,7 @@ a:focus-visible {
     font-size: 12px;
 }
 
+/* Informações */
 .info {
     display: flex;
     gap: 14px;
@@ -260,6 +331,7 @@ a:focus-visible {
 }
 
 .info-icon {
+    flex-shrink: 0;
     color: var(--primary);
     font-size: 22px;
 }
@@ -274,6 +346,7 @@ a:focus-visible {
     font-size: 13px;
 }
 
+/* Rodapé */
 .footer {
     min-height: 65px;
     display: flex;
@@ -290,6 +363,7 @@ a:focus-visible {
     letter-spacing: 1px;
 }
 
+/* Acessibilidade */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -302,6 +376,7 @@ a:focus-visible {
     border: 0;
 }
 
+/* Responsividade */
 @media (max-width: 600px) {
     .app {
         width: min(100% - 28px, 900px);
@@ -335,6 +410,7 @@ a:focus-visible {
     }
 }
 
+/* Movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
