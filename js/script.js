@@ -1,6 +1,11 @@
 
 "use strict";
 
+/* ========================================
+   CONVERT 1.0 — FUNCIONALIDADES
+   ======================================== */
+
+/* Unidades disponíveis */
 const units = {
     length: {
         meter: { name: "Metro (m)", factor: 1 },
@@ -56,6 +61,7 @@ const units = {
     }
 };
 
+/* Elementos */
 const category = document.getElementById("category");
 const inputValue = document.getElementById("input-value");
 const outputValue = document.getElementById("output-value");
@@ -66,6 +72,42 @@ const resultMessage = document.getElementById("result-message");
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
 
+/* Controle do tema */
+function setTheme(theme) {
+    const isLight = theme === "light";
+
+    if (isLight) {
+        document.documentElement.dataset.theme = "light";
+    } else {
+        delete document.documentElement.dataset.theme;
+    }
+
+    themeIcon.textContent = isLight ? "☾" : "☀";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Ativar tema escuro" : "Ativar tema claro"
+    );
+
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    if (themeColor) {
+        themeColor.setAttribute(
+            "content",
+            isLight ? "#f5f7f8" : "#0b1014"
+        );
+    }
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.dataset.theme || "dark";
+
+    setTheme(currentTheme === "dark" ? "light" : "dark");
+}
+
+/* Preenchimento das unidades */
 function populateUnits() {
     const selectedCategory = units[category.value];
     const previousFrom = fromUnit.value;
@@ -104,6 +146,7 @@ function populateUnits() {
     convert();
 }
 
+/* Conversão de temperatura */
 function convertTemperature(value, from, to) {
     let celsius;
 
@@ -126,6 +169,7 @@ function convertTemperature(value, from, to) {
     return celsius + 273.15;
 }
 
+/* Formatação numérica */
 function formatNumber(value) {
     if (!Number.isFinite(value)) {
         return "Valor inválido";
@@ -140,6 +184,7 @@ function formatNumber(value) {
     }).format(value);
 }
 
+/* Realização da conversão */
 function convert() {
     const value = inputValue.valueAsNumber;
     const from = fromUnit.value;
@@ -162,10 +207,12 @@ function convert() {
     }
 
     outputValue.textContent = formatNumber(result);
+
     resultMessage.textContent =
         `${formatNumber(value)} ${units[category.value][from].name} = ${formatNumber(result)} ${units[category.value][to].name}`;
 }
 
+/* Inversão das unidades */
 function swapUnits() {
     const currentFrom = fromUnit.value;
 
@@ -175,22 +222,7 @@ function swapUnits() {
     convert();
 }
 
-function toggleTheme() {
-    const isLight = document.documentElement.dataset.theme !== "light";
-
-    if (isLight) {
-        document.documentElement.dataset.theme = "light";
-        themeIcon.textContent = "☾";
-        themeToggle.setAttribute("aria-label", "Ativar tema escuro");
-        themeToggle.setAttribute("aria-pressed", "true");
-    } else {
-        delete document.documentElement.dataset.theme;
-        themeIcon.textContent = "☀";
-        themeToggle.setAttribute("aria-label", "Ativar tema claro");
-        themeToggle.setAttribute("aria-pressed", "false");
-    }
-}
-
+/* Eventos */
 category.addEventListener("change", populateUnits);
 inputValue.addEventListener("input", convert);
 fromUnit.addEventListener("change", convert);
@@ -198,4 +230,6 @@ toUnit.addEventListener("change", convert);
 swapButton.addEventListener("click", swapUnits);
 themeToggle.addEventListener("click", toggleTheme);
 
+/* Inicialização */
+setTheme("dark");
 populateUnits();
